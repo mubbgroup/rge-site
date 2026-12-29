@@ -1,0 +1,52 @@
+/* A apresentação guiada, em tela cheia, no fundo claro ou escuro */
+.com-abre,.com-abre body{overflow:hidden}
+.palco{position:fixed;inset:0;z-index:90;overflow:hidden;background:var(--p0) radial-gradient(120% 70% at 50% 34%,var(--p2) 0,var(--p1) 46%,var(--p0) 78%);color:var(--pt);touch-action:pan-y;-webkit-tap-highlight-color:transparent;animation:plentra .4s both}
+@keyframes plentra{from{opacity:0}}.palco.sai{opacity:0;transition:opacity .3s}
+.palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pl-n{position:absolute;inset:0;pointer-events:none}.pn{position:absolute;left:0;top:0;width:0;height:0}.pn i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--pno);box-shadow:0 0 0 4px color-mix(in srgb,var(--pac) 20%,transparent),0 0 18px 4px color-mix(in srgb,var(--pac2) 47%,transparent)}
+.pn b,.pn small{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap;text-shadow:0 0 8px var(--p0),0 0 3px var(--p0)}.pn b{top:10px;font-size:14px;line-height:1.2;font-weight:600}.pn small{top:28px;font-size:13px;line-height:1.2;color:var(--ps);transition:opacity .6s}
+.pl-t{position:absolute;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));padding:16px 20px 10px;background:linear-gradient(transparent,color-mix(in srgb,var(--p0) 90%,transparent) 18%,var(--p0) 42%)}
+.pl-c{margin:0;font-size:13px;color:var(--pa);font-weight:600}.pl-t h2{margin:4px 0 0;font-size:23px;line-height:1.16;font-weight:600;letter-spacing:-.025em;outline:0;text-wrap:balance}.pl-p{margin:8px 0 0;font-size:15.500px;line-height:1.45;color:var(--ps);text-wrap:pretty}
+.pl-t.entra>*{animation:plsobe .5s cubic-bezier(.2,.7,.2,1) both}.pl-t.entra>:nth-child(3){animation-delay:.08s}.pl-t.entra>:nth-child(4){animation-delay:.2s}@keyframes plsobe{from{opacity:0;transform:translateY(12px)}}
+.pl-b{display:flex;flex-direction:column;gap:8px}.pl-b:not(:empty){margin-top:14px}.pl-b button{min-height:48px;text-align:center;border:1px solid var(--pl);border-radius:12px;color:var(--pt);font-weight:600;font-size:16px;padding:0 20px;background:color-mix(in srgb,var(--p1) 80%,transparent)}.pl-b .go{background:var(--pac);border-color:var(--pac);color:var(--pact)}
+.pl-r{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom);display:flex;align-items:center;gap:2px;padding:6px 10px 10px}.pl-k{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;color:var(--pt)}.pl-k:hover{background:color-mix(in srgb,var(--pt) 9%,transparent)}.pl-k:disabled{opacity:.3}
+.pl-s{flex:1;display:flex;gap:5px;margin:0 6px}.pl-g{flex:1;height:44px;display:grid;align-items:center;position:relative}.pl-g::before,.pl-g i{content:"";grid-area:1/1;height:3px;border-radius:2px;background:var(--pb)}.pl-g i{background:var(--pac);transform:scaleX(0);transform-origin:left}.pl-g.foi i{transform:none!important}
+.pl-x{position:absolute;top:calc(4px + env(safe-area-inset-top));right:8px;min-height:44px;padding:0 14px;color:var(--ps);font-weight:500;font-size:15px}
+.pl-a{position:absolute;top:calc(15px + env(safe-area-inset-top));left:20px;margin:0;font-size:13px;color:var(--pm)}
+.palco button:focus-visible{outline:2px solid var(--pt);outline-offset:2px}
+.pl-f,.pl-d,.pl-i,.pl-q{position:absolute;opacity:0;visibility:hidden;transform:translateY(26px) scale(.97);transition:opacity .45s,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+[data-cena=fone] .pl-f,[data-cena=duo] .pl-d,[data-cena=painel] .pl-i,[data-cena=agente] .pl-q{opacity:1;visibility:visible;transform:none;transition:opacity .45s .12s,transform .7s cubic-bezier(.2,.7,.2,1) .12s}
+.pl-f{top:52px;left:0;right:0;height:var(--ph,50vh);display:grid;grid-template-rows:auto minmax(0,1fr);justify-items:center;gap:6px}.pl-de{margin:0;font-size:13px;color:var(--ps)}.pl-f .fone{width:min(330px,calc(100% - 48px));height:100%;border-width:7px;border-radius:30px}
+.pl-d{top:52px;left:16px;right:16px;height:var(--ph,50vh);display:grid;gap:12px;align-content:center}
+.pl-i{top:52px;left:16px;right:16px;height:var(--ph,50vh);display:grid;align-content:end;justify-items:center}.pl-i img{display:block;max-width:100%;max-height:78%;border-radius:12px;box-shadow:0 0 0 1px var(--pr),var(--psh)}
+.pl-m{position:absolute;top:calc(4px + env(safe-area-inset-top));right:74px;color:var(--ps)}.pl-m:hover{background:color-mix(in srgb,var(--pt) 9%,transparent)}
+/* Cada rede no seu espaço fechado */
+.pl-q{top:52px;left:14px;right:14px;height:var(--ph,50vh);display:grid;align-content:end;pointer-events:none}
+.redes{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:stretch}.redes>div{display:grid;justify-items:center;align-content:center;gap:2px;padding:10px 8px;border:1px solid var(--pl);border-radius:14px;background:var(--pf);color:var(--pt);text-align:center;transition:border-color .6s,box-shadow .6s}
+.redes svg{width:22px;height:22px;fill:none;stroke:var(--pm);stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round;transition:stroke .6s}.redes b{font-size:14.500px;line-height:1.2}.redes span{font-size:12.500px;line-height:1.25;color:var(--ps)}.redes>div:not(.eu){opacity:.72}
+.redes.on .eu{border-color:var(--pac);box-shadow:0 0 0 1px var(--pac),0 0 34px var(--pan)}.redes.on .eu svg{stroke:var(--pac)}
+/* Marketing com uma pessoa ou com cada gerente */
+.esco{display:grid;gap:8px;padding:16px 16px 18px;border:1px solid var(--pl);border-radius:18px;background:var(--pf);color:var(--pt);opacity:.35;transition:opacity .6s,border-color .6s}.esco.on{opacity:1;border-color:var(--pac)}
+.esco b{font-size:18px;letter-spacing:-.02em}.esco p{margin:0;font-size:14.500px;line-height:1.4;color:var(--ps)}.esco .esq0{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--pm)}
+.esco svg{display:block;width:100%;height:auto;max-height:112px}.esco path{stroke:var(--pl);stroke-width:1;fill:none}.esco circle{fill:var(--pf);stroke:var(--pl);stroke-width:1.500;transition:fill .5s .25s,stroke .5s .25s}
+.esco.on.central .c,.esco.on.livre .l{fill:var(--pac);stroke:var(--pac)}.esco.on.central path,.esco.on.livre path{stroke:var(--pac2)}.esco.on.livre .c{stroke:var(--pac)}
+@media(max-width:899px) and (max-height:700px){.pl-t h2{font-size:20px}.pl-p{font-size:14.500px;margin-top:5px}.pl-f .zr{display:none}}
+@media(max-width:899px){.pl-f .zh{padding:8px 12px}.pl-f .zr{display:none}.pl-f .fone{grid-template-rows:auto minmax(0,1fr)}.zap.mini .zm{min-height:124px}}
+@media(min-width:900px) and (min-aspect-ratio:21/20){
+.palco{background:var(--p0) radial-gradient(60% 80% at 66% 48%,var(--p2) 0,var(--p1) 50%,var(--p0) 85%)}
+.pl-t{left:max(4vw,calc(50vw - 700px));right:auto;bottom:auto;top:47%;transform:translateY(-50%);width:min(35vw,500px);padding:0;background:none}.pl-t h2{font-size:clamp(30px,2.9vw,42px);line-height:1.1;margin-top:10px}.pl-p{font-size:18px;margin-top:16px}.pl-c{font-size:14px}
+.pl-b{flex-flow:row wrap}.pl-b:not(:empty){margin-top:24px}
+.pl-r{left:max(4vw,calc(50vw - 700px));right:max(4vw,calc(50vw - 700px));padding:0 0 18px}.pl-k:first-child{margin-left:-11px}
+.pl-m{top:16px;right:calc(max(3vw,calc(50vw - 715px)) + 74px)}.pl-x{top:16px;right:max(3vw,calc(50vw - 715px))}.pl-a{top:28px;left:max(4vw,calc(50vw - 700px))}
+.pl-f{top:4vh;left:auto;right:max(5vw,calc(50vw - 680px));width:clamp(292px,27vw,350px);height:min(660px,calc(96vh - 84px));margin-top:max(0px,calc((96vh - 744px)/2))}.pl-f .fone{width:100%;border-width:9px;border-radius:38px}
+.pl-d{top:0;bottom:70px;height:auto;left:46vw;right:max(4vw,calc(50vw - 700px));grid-template-columns:1fr 1fr;gap:18px}
+.pl-q{top:auto;bottom:100px;height:auto;left:48vw;right:max(5vw,calc(50vw - 660px))}.redes{gap:16px}.redes>div{padding:18px 14px;border-radius:18px;gap:4px}.redes svg{width:28px;height:28px}.redes b{font-size:18px;letter-spacing:-.015em}.redes span{font-size:14.500px}
+.pl-i{top:auto;bottom:96px;height:auto;left:44vw;right:max(3vw,calc(50vw - 720px))}.pl-i img{max-height:none}}
+/* telas baixas: a escolha fica lado a lado, só com o desenho e o nome; a cena do agente perde os nomes em volta */
+@media(max-width:899px) and (max-height:720px){.pl-d:has(.esco){grid-template-columns:1fr 1fr;gap:10px}.esco{padding:12px;gap:6px;align-content:start}.esco b{font-size:15.500px}.esco p{font-size:13px;line-height:1.35}.esco .esq0{display:none}}
+@media(max-width:899px) and (max-height:600px){[data-cena=agente] .pl-n{display:none}}
+@media(max-width:899px) and (max-height:480px){.esco>p{display:none}.esco svg{max-height:72px}.redes>div{padding:7px 8px}.redes svg{width:18px;height:18px}}
+/* janela larga e baixa ou estreita: o nome do dono do celular não pode bater nos botões do alto */
+@media(min-width:900px) and (max-width:1239px) and (min-aspect-ratio:21/20){.pl-f .zc-p table{font-size:12px}.pl-f .zc-p th,.pl-f .zc-p td{padding-left:5px}}
+@media(min-width:900px) and (max-width:1239px) and (min-aspect-ratio:21/20),(min-width:900px) and (max-height:830px) and (min-aspect-ratio:21/20){.pl-de{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.palco,.palco *{animation:none!important;transition:none!important}}

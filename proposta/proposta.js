@@ -1,0 +1,57 @@
+// Página da proposta: os textos das listas ficam aqui, em português e em inglês
+window.EN = {
+  h1: 'RGE comes into your group in three phases, and gets better every month.', ld: 'Scattered numbers become answers, priorities and support for the team, on each manager’s WhatsApp. And the data stays yours.', b1: 'Ask for a conversation', b2: 'See the phases', b3: 'Open the sample dashboard',
+  n1: 'How it’s built', n2: 'Phases', n3: 'Every month', n4: 'AI models', n5: 'Your data',
+  c1: 'From your systems to each person’s WhatsApp', c2: 'There are four parts. The first two hold your data. The third is the agent that specializes in restaurants.', d1: 'Your data', d2: 'Set up and maintained by RGE', d3: 'Your decision',
+  f1: 'Three phases, and the first one is already useful', f2: 'It starts small, with files sent by hand. Then the data starts arriving on its own.', f3: 'Scope and timing are agreed with each group. Marketing, media and CRM are optional, and depend on your accounts and on the access each system allows.',
+  s1: 'Once it’s ready, the work goes on', s2: 'It’s an ongoing service. You get RGE up and running and a team that looks after it, with no need to build an AI team.', s3: 'Every month, the RGE team',
+  m1: 'The right AI for each task', m2: 'RGE isn’t tied to one supplier. Models are compared and chosen by task. When a better one comes out, it’s swapped in without rebuilding the dashboard or the data.', m3: 'Examples of criteria. The models used are defined in the project. This demo is simulated and doesn’t call any AI model.',
+  k1: 'The data stays yours.', k2: 'The agent gets better with what it learns about the industry. One group’s numbers, guests and chats never go to another.', t1: 'To start, you only need three things', ft: 'RGE demo. The Casa Tamarilo group and its numbers are made up.', ft2: 'Back to the start'
+};
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = id => document.getElementById(id), ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const I = {
+    sis: '<rect x="3.500" y="4" width="7" height="7" rx="1.500"/><rect x="13.500" y="4" width="7" height="7" rx="1.500"/><rect x="3.500" y="14" width="7" height="6" rx="1.500"/><rect x="13.500" y="14" width="7" height="6" rx="1.500"/>',
+    base: '<ellipse cx="12" cy="5.500" rx="7.500" ry="2.700"/><path d="M4.500 5.500v13c0 1.500 3.400 2.700 7.500 2.700s7.500-1.200 7.500-2.700v-13M4.500 12c0 1.500 3.400 2.700 7.500 2.700s7.500-1.200 7.500-2.700"/>',
+    gente: '<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M10.500 18.500h3M10 7h4M10 10.500h4"/>'
+  };
+  const X = {
+    pt: {
+      fluxo: [['sis', 'Sistemas da rede', 'Vendas, reservas, avaliações, custos, equipe e delivery.', 'Onde os números já estão'], ['base', 'Base organizada', 'Um histórico por loja, com a origem e a data de cada número.', 'Tudo no mesmo lugar'], ['', 'RGE', 'As regras da liderança, as prioridades de cada loja e a IA escolhida para cada tarefa.', 'Entende, sugere e prepara'], ['gente', 'Pessoas', 'Gerentes e direção conversam pelo WhatsApp. Cada um vê só o que pode.', 'Decidem e aprovam']],
+      rot: ['Fase', 'Dados', 'O RGE', 'A sua rede', 'Pronta quando', 'Depois'],
+      fases: [['Implantação', 'Envio manual', 'Organiza a base, escreve as regras com a liderança, monta o painel e prepara a conversa no WhatsApp.', 'Envia os arquivos e escolhe as lojas que começam.', 'Os primeiros gerentes usam no dia a dia.'], ['Integrações', 'Automático', 'Liga vendas, reservas, avaliações, delivery e equipe à base. Se a rede quiser, o marketing entra na mesma conversa.', 'Libera o acesso a cada sistema e decide se o marketing entra, e com quem.', 'Os números chegam sem ninguém enviar arquivo.'], ['Evolução', 'Automático', 'Acompanha, corrige e acrescenta: voz, foto, novas perguntas e novos modelos de IA.', 'Diz o que deve vir primeiro.', 'Segue todo mês, dentro do serviço contínuo.']],
+      ciclo: [['Acompanhar', 'O que cada pessoa pergunta e usa.'], ['Ajustar', 'As regras e prioridades, com a liderança.'], ['Testar', 'Novos modelos de IA, antes de trocar.'], ['Evoluir', 'Novas perguntas, telas e fontes.']],
+      mes: ['Confere se os dados chegaram e estão certos', 'Corrige falhas e acompanha o funcionamento', 'Ajusta o que o RGE sugere a cada loja', 'Compara qualidade, velocidade e custo da IA', 'Ajuda a liderança e os gerentes a usar melhor'],
+      tar: [['Responder o gerente no meio do turno', 'Modelo rápido', 'A resposta precisa chegar em segundos e custar pouco, porque são muitas perguntas por dia.', [5, 3, 5]], ['Explicar por que a margem caiu', 'Modelo de raciocínio', 'Vale esperar um pouco mais para cruzar vendas, custos e equipe com cuidado.', [2, 5, 2]], ['Escrever um e-mail para a base', 'Modelo de texto', 'O texto precisa soar como a sua marca, e uma pessoa sempre revisa antes de sair.', [3, 4, 3]], ['Ler centenas de avaliações', 'Modelo econômico', 'É muito texto e uma tarefa simples: separar por tema e contar.', [4, 2, 5]], ['Entender um áudio ou uma foto', 'Modelo de voz ou de imagem', 'O gerente fala ou fotografa, e um modelo próprio para isso entende o conteúdo.', [4, 3, 3]], ['Evitar depender de um fornecedor', 'Modelo aberto', 'Pode rodar em uma infraestrutura escolhida com a rede, quando fizer sentido.', [3, 3, 4]]],
+      bar: ['Velocidade', 'Raciocínio', 'Economia'], de: 'de 5', pesa: 'O que mais pesa nesta escolha',
+      dados: [['A propriedade é sua', 'Os números, o histórico e a base de clientes pertencem à rede.'], ['Cada um vê a sua parte', 'O gerente vê a própria loja. A liderança define quem vê o financeiro e a base de clientes.'], ['A IA lê o que precisa', 'Para responder, o modelo escolhido processa os dados da pergunta. Os fornecedores usados são combinados com a rede.']],
+      tres: [['Uma pessoa responsável', 'Para validar regras, acessos e entregas.'], ['Os arquivos que você já tem', 'Vendas, reservas, avaliações, delivery e equipe.'], ['Algumas lojas para começar', 'Com gerentes dispostos a usar e dar retorno.']]
+    },
+    en: {
+      fluxo: [['sis', 'Your systems', 'Sales, bookings, reviews, costs, staff and delivery.', 'Where the numbers already are'], ['base', 'Organized data', 'A history per store, with the source and date of every number.', 'All in one place'], ['', 'RGE', 'Your leadership’s rules, each store’s priorities and the AI chosen for each task.', 'Understands, suggests, prepares'], ['gente', 'People', 'Managers and leadership talk to it on WhatsApp. Each one sees only what they should.', 'Decide and approve']],
+      rot: ['Phase', 'Data', 'RGE', 'Your group', 'Ready when', 'After that'],
+      fases: [['Setup', 'Sent by hand', 'Organizes the data, writes the rules with your leadership, builds the dashboard and prepares the WhatsApp chat.', 'Sends the files and picks the stores that start.', 'The first managers use it day to day.'], ['Integrations', 'Automatic', 'Connects sales, bookings, reviews, delivery and staff data. If you want, marketing joins the same chat.', 'Grants access to each system and decides whether marketing joins, and who runs it.', 'Numbers arrive without anyone sending a file.'], ['Growth', 'Automatic', 'Follows up, fixes and adds: voice, photos, new questions and new AI models.', 'Says what should come first.', 'It goes on every month, as part of the ongoing service.']],
+      ciclo: [['Follow', 'What each person asks and uses.'], ['Adjust', 'Rules and priorities, with leadership.'], ['Test', 'New AI models, before switching.'], ['Grow', 'New questions, screens and sources.']],
+      mes: ['Checks that the data arrived and is right', 'Fixes problems and monitors how it’s working', 'Adjusts what RGE suggests to each store', 'Compares AI quality, speed and cost', 'Helps leadership and managers get more out of it'],
+      tar: [['Answering a manager mid-shift', 'Fast model', 'The answer has to arrive in seconds and cost little, because there are many questions a day.', [5, 3, 5]], ['Explaining why margin fell', 'Reasoning model', 'It’s worth waiting a little longer to compare sales, costs and staff carefully.', [2, 5, 2]], ['Writing an email to your customers', 'Writing model', 'It has to sound like your brand, and a person always reviews it before it goes out.', [3, 4, 3]], ['Reading hundreds of reviews', 'Low-cost model', 'It’s a lot of text and a simple task: sort by topic and count.', [4, 2, 5]], ['Understanding a voice note or a photo', 'Voice or image model', 'The manager talks or takes a picture, and a model made for that understands it.', [4, 3, 3]], ['Avoiding dependence on one supplier', 'Open model', 'It can run on infrastructure chosen with you, when that makes sense.', [3, 3, 4]]],
+      bar: ['Speed', 'Reasoning', 'Low cost'], de: 'out of 5', pesa: 'What matters most in this choice',
+      dados: [['You own it', 'The numbers, the history and the customer base belong to your group.'], ['Each person sees their part', 'Managers see their own store. Leadership decides who sees financials and the customer base.'], ['The AI reads what it needs', 'To answer, the chosen model processes the data for that question. The suppliers used are agreed with you.']],
+      tres: [['One person in charge', 'To approve rules, access and deliveries.'], ['The files you already have', 'Sales, bookings, reviews, delivery and staff.'], ['A few stores to begin with', 'With managers willing to use it and give feedback.']]
+    }
+  };
+  let T = X.pt, at = 0; const it = l => l.map(([t, p]) => `<li><h3>${t}</h3><p>${p}</p></li>`).join('');
+  const mostra = i => {
+    at = i; document.querySelectorAll('#tar button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1 }); const [t, m, p, n] = T.tar[i]; $('esc').setAttribute('aria-labelledby', 'tar-' + i);
+    $('esc').innerHTML = `<p class="meta">${t}</p><h3>${m}</h3><p>${p}</p><dl>${T.bar.map((b, k) => `<div><dt>${b}</dt><dd aria-label="${n[k]} ${T.de}">${[1, 2, 3, 4, 5].map(x => `<i${x <= n[k] ? ' class="on"' : ''}></i>`).join('')}</dd></div>`).join('')}</dl><p class="meta">${T.pesa}</p>`;
+  };
+  function tudo() {
+    T = X[IDIOMA.id]; const R = T.rot;
+    $('fluxo').innerHTML = T.fluxo.map(([i, t, p, s]) => `<li${i ? '' : ' class="br"'}><i class="ico">${i ? ic(I[i]) : '<i class="sbl"></i>'}</i><h3>${t}</h3><p>${p}</p><b>${s}</b></li>`).join('');
+    $('lfases').innerHTML = T.fases.map(([t, d, m, r, q], i) => `<li><p class="fn">${R[0]} ${i + 1}</p><h3>${t}</h3><p class="env${i ? ' au' : ''}"><span>${R[1]}</span>${d}</p><dl><dt>${R[2]}</dt><dd>${m}</dd><dt>${R[3]}</dt><dd>${r}</dd><dt>${i < 2 ? R[4] : R[5]}</dt><dd>${q}</dd></dl></li>`).join('');
+    $('ciclo').innerHTML = it(T.ciclo); $('lmes').innerHTML = T.mes.map(t => `<li>${t}</li>`).join(''); $('ldados').innerHTML = it(T.dados); $('tres').innerHTML = it(T.tres);
+    $('tar').innerHTML = T.tar.map(([t], i) => `<button type="button" role="tab" id="tar-${i}" aria-controls="esc">${t}</button>`).join(''); mostra(at);
+  }
+  $('tar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostra(+b.id.slice(4)) });
+  $('tar').addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = (+document.activeElement.id.slice(4) + d + T.tar.length) % T.tar.length; mostra(i); $('tar-' + i).focus() });
+  IDIOMA.muda(tudo); tudo();
+});

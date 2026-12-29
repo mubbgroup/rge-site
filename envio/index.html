@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>Envio de bases</title>
+<link rel="icon" href="../simbolo.svg" type="image/svg+xml">
+<script src="../tema.js"></script>
+<script defer src="../marca.js"></script>
+<script defer src="../dados.js"></script>
+<script defer src="envio.js"></script>
+<link rel="stylesheet" href="../visual.css">
+<link rel="stylesheet" href="envio.css">
+
+</head>
+<body>
+<header class="topo"><p class="marca" translate="no"><i class="sbl" aria-hidden="true"></i><span data-nome>RGE</span><small data-nome-longo>Restaurant Growth Engine</small></p><button type="button" class="bt-tema" id="bt-tema"></button></header>
+<main>
+  <div class="cabe"><h1>Envio de bases</h1>
+  <p class="lead">Na versão de verdade, a área é privada e só e-mails autorizados entram. Aqui nada é lido nem enviado: o nome do arquivo aparece na lista e some quando você fecha a página.</p></div>
+  <section id="app">
+    <p class="lembra"><b>Fase 1: envio manual.</b> Nas próximas fases, todos os dados chegam por integração automática, em tempo real, sem precisar enviar arquivo.</p>
+    <div class="card">
+      <div id="drop" tabindex="0" role="button" aria-label="Selecionar arquivos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><strong>Arraste os arquivos aqui ou toque para escolher</strong>
+        <span class="meta">CSV, XLSX, XLS, PDF, ZIP, JSON ou Parquet, até 50 MB cada</span>
+      </div>
+      <input id="file" type="file" multiple class="hidden" accept=".csv,.xlsx,.xls,.pdf,.zip,.json,.parquet">
+      <button class="b" type="button" id="exemplo">Simular um envio</button>
+      <ul id="queue" class="lista" aria-live="polite" aria-label="Envio de agora"></ul>
+      <p class="lembra"><b>Nada de nome, e-mail ou telefone de clientes.</b> Use um código de cliente, igual em todos os arquivos. Acima de 50 MB, divida por mês ou mande em ZIP.</p>
+    </div>
+    <div class="card"><h2>Arquivos já enviados</h2><ul id="files" class="lista"></ul></div>
+  </section>
+  <p class="meta">Demonstração com dados fictícios.</p>
+</main>
+</body>
+</html>

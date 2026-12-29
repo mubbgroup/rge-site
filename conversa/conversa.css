@@ -1,0 +1,19 @@
+/* A conversa do gerente com o RGE, no celular. Cores e letra vêm de ../visual.css */
+html,body{height:100%}body{background:var(--bg-menu);display:grid;place-items:center}
+.tel{width:min(480px,100%);height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;background:var(--bg-surface)}
+@media(min-width:560px) and (min-height:700px){.tel{height:min(860px,calc(100dvh - 40px));border:1px solid var(--border-subtle);border-radius:26px;overflow:hidden;box-shadow:var(--folha)}}
+header{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 16px;border-bottom:1px solid var(--border-subtle)}header>div{flex:1}header h1{font-size:var(--t4);white-space:nowrap}header .meta{line-height:1.3}
+select{font:inherit;font-weight:500;color:inherit;max-width:150px;min-height:44px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-surface);padding:0 8px}
+main{overflow-y:auto;padding:18px 14px;display:flex;flex-direction:column;gap:10px;background:var(--bg-surface-alt)}main>:first-child{margin-top:auto}
+.m{max-width:86%;padding:10px 14px;border-radius:16px 16px 16px 5px;background:var(--bg-surface);border:1px solid var(--border-subtle);display:grid;gap:7px;align-self:flex-start;white-space:pre-line;overflow-wrap:anywhere}.m.eu{align-self:flex-end;background:var(--acao);color:var(--acao-tx);border-color:var(--acao);border-radius:16px 16px 5px 16px}
+.m small{color:var(--text-muted);font-size:var(--t2)}.m.eu small{color:inherit;opacity:.75}.m ul{display:grid;gap:7px}.m li{padding-left:14px;position:relative}.m li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--realce)}
+.bts{display:flex;flex-wrap:wrap;gap:6px}.bts button{min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--border-strong);font-weight:600;background:var(--bg-surface)}.bts button:hover{background:var(--trilho)}
+.dig{display:flex;gap:4px;padding:15px 16px}.dig i{width:7px;height:7px;border-radius:50%;background:var(--text-muted);animation:dg 1s infinite}.dig i:nth-child(2){animation-delay:.15s}.dig i:nth-child(3){animation-delay:.3s}@keyframes dg{50%{opacity:.25}}
+.sug{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none}.sug button{flex:none;min-height:44px;padding:6px 14px;border-radius:12px;background:var(--trilho);font-weight:500}.sug button:hover{filter:brightness(.97)}
+form{display:flex;gap:8px;padding:10px 14px calc(12px + env(safe-area-inset-bottom))}form .cp{flex:1}form .b.go{width:auto;padding:8px 18px}
+@media(max-width:400px){header .bt-tema{width:40px}select{max-width:116px}}
+
+.mkt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px 8px 16px;border-bottom:1px solid var(--border-subtle)}.mkt p{font-weight:600}.mkt small{display:block;font-size:var(--t2);font-weight:400;color:var(--text-muted);line-height:1.2}
+.seg0{display:flex;gap:3px;padding:3px;border-radius:11px;background:var(--trilho)}.seg0 button{min-height:40px;padding:4px 11px;border-radius:8px;font-weight:500;text-align:center;color:var(--text-secondary);line-height:1.2}.seg0 [aria-pressed=true]{background:var(--sel);color:var(--text-primary);box-shadow:var(--fc),0 0 0 1px var(--sel-b)}
+.zcard0{width:86%;padding:0;overflow:hidden;background:var(--zi);color:var(--zt)}.zcard0 .zc small{font-size:12.500px}.zcard0 li{padding-left:0}.zcard0 li::before{display:none}main .m{flex:none}
+[data-theme=dark] .seg0 [aria-pressed=true]{background:#5a4d3a;box-shadow:none}

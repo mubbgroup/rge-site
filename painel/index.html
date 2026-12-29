@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vxyMaijqk7ZTLgFSL4AOFP4zFK2yOsa6WlKWDaFyskI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5f3ee">
+<title>Painel de gestão</title>
+<link rel="icon" href="../simbolo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icone-180.png">
+<!-- Demonstração: todos os números, lojas e pessoas são inventados e nascem no navegador, em dados.js. -->
+<link rel="preload" href="../fontes/inter-variavel.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { if (localStorage.getItem("demo-fundo") === "claro") delete document.documentElement.dataset.theme } catch { }</script>
+<link rel="stylesheet" href="painel.css">
+<link rel="stylesheet" href="../abertura.css">
+<script defer src="../marca.js"></script>
+<script defer src="../dados.js"></script>
+<script defer src="regras.js"></script>
+<script defer src="../formato.js"></script>
+<script defer src="../abertura.js"></script>
+<script defer src="ia.js"></script>
+<script defer src="painel.js"></script>
+
+</head>
+<body>
+<div class="gate" id="gate"><div class="gcard">
+<div class="gm" translate="no"><i class="sbl" aria-hidden="true"></i><b data-nome>RGE</b><small data-nome-longo>Restaurant Growth Engine</small></div>
+<h1>Painel de gestão</h1>
+<form id="g-email" class="form" novalidate>
+<p class="ps0"><i class="on"></i><i></i>Passo 1 de 2, e-mail</p>
+<p class="lead">Acesso só para pessoas autorizadas. Cada entrada pede dois códigos e fica registrada.</p>
+<label for="email">E-mail do trabalho<input id="email" type="text" readonly data-email></label>
+<button class="b go">Enviar código</button></form>
+<form id="g-code" class="form" hidden novalidate>
+<p class="ps0"><i class="on"></i><i></i>Passo 1 de 2, e-mail</p>
+<label for="code">Código do e-mail<input id="code" type="text" readonly value="482 916 0357"></label>
+<button class="b go">Entrar</button></form>
+<form id="g-app" class="form" hidden novalidate>
+<p class="ps0"><i class="on"></i><i class="on"></i>Passo 2 de 2, aplicativo</p>
+<label for="acode">Código do aplicativo<input id="acode" type="text" readonly value="750 281"></label>
+<p>Na versão de verdade, este código vem do aplicativo autenticador do celular de cada pessoa.</p>
+<button class="b go">Entrar</button></form>
+<div class="dm0"><p><b>Demonstração.</b> Já vem tudo preenchido, e nada é enviado.</p><button type="button" class="lnk" id="direto">Entrar direto</button></div>
+</div></div>
+<div id="app" hidden>
+<a class="skip" href="#main" id="skip">Ir para o conteúdo</a>
+<header class="top"><p class="tn only-m" id="tn"></p><div id="filtros" class="filtros"></div><span class="sp"></span><button type="button" class="bt-tema" data-a="tema" id="bt-tema"></button><details class="mn guia" id="guia"><summary aria-label="Guia: rever a abertura ou o tour" title="Rever a abertura ou o tour"><svg class="ic" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M8.300 7v6l4.900-3z"/></svg><span>Guia</span></summary><div><button type="button" data-a="rever">Ver a abertura</button><button type="button" data-a="retour">Fazer o tour</button><a href="../index.html">Rever a apresentação</a><a href="../proposta/index.html">Como o <span data-nome>RGE</span> é implantado</a></div></details><button type="button" class="ia-bt" data-a="ia" data-i="" id="bt-ia" aria-expanded="false"></button><details class="mn who"><summary aria-label="Seu acesso"><span id="ini"></span></summary><div><p id="who"></p><p class="meta">Acesso: Gestão</p><button type="button" data-a="out">Sair</button></div></details></header>
+<nav id="nav" aria-label="Telas"></nav>
+<div id="col"><main id="main" tabindex="-1"></main><p class="dm1">Demonstração com dados fictícios. A rede <span data-rede></span>, as lojas e as pessoas não existem.</p></div>
+<aside id="ia" aria-label="Perguntas à IA" hidden></aside>
+<div id="veu" hidden data-a="fecha"></div>
+<div id="folha" hidden></div>
+</div>
+<svg width="0" height="0" aria-hidden="true" focusable="false" class="defs"><defs><pattern id="hachura" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect class="hf" width="6" height="6"></rect><line class="hl1" x1="0" y1="0" x2="0" y2="6"></line></pattern></defs></svg>
+<input type="file" id="file" multiple hidden accept=".csv,.xlsx,.xls,.pdf,.zip,.json,.parquet">
+<div id="pop" role="dialog" aria-label="Sobre este número" hidden></div>
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status" hidden></div>
+<noscript><p>Este painel precisa de JavaScript.</p></noscript>
+</body>
+</html>
