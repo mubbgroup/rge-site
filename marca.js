@@ -8,7 +8,7 @@ window.MARCA = Object.freeze({
   hoje: [2026, 12, 16, 10, 20],       // a demonstração vive sempre neste dia: ano, mês, dia, hora, minuto
   canais: { telegram: false, whatsapp: true }, // canais ligados na simulação
   gerentes: true,                     // simula a resposta dos gerentes às tarefas
-  leads: ['44b9f0ba19682e27ea8326387e29c6d3'],                          // códigos do FormSubmit, um por pessoa que recebe os contatos (leads.js); nunca e-mails. Vazio: desligado, e as telas avisam que nada foi enviado
+  leads: ['fcenerlmqkboyfwgcrip', '44b9f0ba19682e27ea8326387e29c6d3'], // para onde vai cada contato (leads.js): a base própria, e o código do FormSubmit de quem recebe por e-mail; nunca um e-mail. Vazio: desligado, e as telas avisam que nada foi enviado
   // Vídeos da primeira página, logo depois da capa. Vazio: não aparece. Sem inglês, usa o português.
   // gerente: em destaque; pt e capa deitados, ptv e capav em pé, para celular. tela: a conversa em pé, na moldura de celular, logo abaixo.
   video: { gerente: { pt: 'video/gerente.mp4', ptv: 'video/gerente-celular.mp4', en: '', env: '', capa: 'video/gerente.webp', capav: 'video/gerente-celular.webp' }, tela: { pt: 'video/tela.mp4', en: '', capa: 'video/tela.webp' } },
