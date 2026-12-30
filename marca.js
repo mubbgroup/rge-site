@@ -9,7 +9,7 @@ window.MARCA = Object.freeze({
   canais: { telegram: false, whatsapp: true }, // canais ligados na simulação
   gerentes: true,                     // simula a resposta dos gerentes às tarefas
   leads: ['fcenerlmqkboyfwgcrip', '44b9f0ba19682e27ea8326387e29c6d3'], // para onde vai cada contato (leads.js): a base própria, e o código do FormSubmit de quem recebe por e-mail; nunca um e-mail. Vazio: desligado, e as telas avisam que nada foi enviado
-  // Vídeos da primeira página, logo depois da capa. Vazio: não aparece. Sem inglês, usa o português.
+  // Vídeos da primeira página, no fim dela, só com clique. Vazio: não aparece. Sem inglês, usa o português.
   // gerente: em destaque; pt e capa deitados, ptv e capav em pé, para celular. tela: a conversa em pé, na moldura de celular, logo abaixo.
   video: { gerente: { pt: 'video/gerente.mp4', ptv: 'video/gerente-celular.mp4', en: '', env: '', capa: 'video/gerente.webp', capav: 'video/gerente-celular.webp' }, tela: { pt: 'video/tela.mp4', en: '', capa: 'video/tela.webp' } },
   voz: { pt: ['1', '2', 'agente', '3', '4', 'gestao', 'acesso', 'margem', 'marketing', '5', '6', '7', '9'], en: ['1', '2', 'agente', '3', '4', 'gestao', 'acesso', 'margem', 'marketing', '5', '6', '7', '9'] }             // cenas já gravadas, pelo nome (v em textos.js). As que faltam usam a voz do aparelho

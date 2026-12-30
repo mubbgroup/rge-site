@@ -10,11 +10,11 @@
   if (tem()) return document.addEventListener('DOMContentLoaded', passa);
   R.classList.add('acs-on');
   const T = en ? {
-    volta: 'Back to the tour', h: 'One step, and it’s yours to explore', p: { painel: 'Leave your contact to open the dashboard of a made-up group with ten stores.', loja: 'Leave your contact to open the store view, made for managers.', conversa: 'Leave your contact to try the chat and ask whatever you like.', envio: 'Leave your contact to see how the data comes in.' }[pagina],
+    volta: 'Back to the start', h: 'One step, and it’s yours to explore', p: { painel: 'Leave your contact to open the dashboard of a made-up group with ten stores.', loja: 'Leave your contact to open the store view, made for managers.', conversa: 'Leave your contact to try the chat and ask whatever you like.', envio: 'Leave your contact to see how the data comes in.' }[pagina],
     n: 'Your name', t: 'Phone, with country code', e: 'Email', b: 'Open the demo', bb: 'Sending', lg: 'We only use your details to talk to you about RGE.', previa: 'Preview: nothing you type here is sent or saved.',
     fn: 'Enter your name.', ft: 'Check the phone number, with the country code.', fe: 'Check the email address.', erro: 'I couldn’t send your details. What you typed is still here, so you can try again.', sem: 'Open without sending'
   } : {
-    volta: 'Voltar à apresentação', h: 'Só um passo para explorar', p: { painel: 'Deixe seu contato para abrir o painel de uma rede inventada, com dez lojas.', loja: 'Deixe seu contato para abrir o painel da loja, feito para o gerente.', conversa: 'Deixe seu contato para testar a conversa e perguntar o que quiser.', envio: 'Deixe seu contato para ver como os dados entram.' }[pagina],
+    volta: 'Voltar ao início', h: 'Só um passo para explorar', p: { painel: 'Deixe seu contato para abrir o painel de uma rede inventada, com dez lojas.', loja: 'Deixe seu contato para abrir o painel da loja, feito para o gerente.', conversa: 'Deixe seu contato para testar a conversa e perguntar o que quiser.', envio: 'Deixe seu contato para ver como os dados entram.' }[pagina],
     n: 'Seu nome', t: 'Telefone, com DDD', e: 'E-mail', b: 'Entrar na demonstração', bb: 'Enviando', lg: 'Usamos seus dados só para falar com você sobre o RGE.', previa: 'Prévia: nada do que você digitar aqui é enviado nem guardado.',
     fn: 'Preencha o seu nome.', ft: 'Confira o telefone, com o DDD.', fe: 'Confira o e-mail.', erro: 'Não consegui enviar os seus dados. O que você digitou continua aqui, para tentar de novo.', sem: 'Entrar sem enviar'
   };
