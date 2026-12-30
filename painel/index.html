@@ -22,10 +22,12 @@
 <script defer src="../abertura.js"></script>
 <script defer src="ia.js"></script>
 <script defer src="painel.js"></script>
+<link rel="stylesheet" href="../volta.css">
+<script defer src="../volta.js"></script>
 
 </head>
 <body>
-<div class="gate" id="gate"><div class="gcard">
+<div class="gate" id="gate"><a class="volta0" href="../index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.500M9 5l-5 5 5 5"/></svg><span>Voltar ao início</span></a><div class="gcard">
 <div class="gm" translate="no"><i class="sbl" aria-hidden="true"></i><b data-nome>RGE</b><small data-nome-longo>Restaurant Growth Engine</small></div>
 <h1>Painel de gestão</h1>
 <form id="g-email" class="form" novalidate>
@@ -44,9 +46,9 @@
 <button class="b go">Entrar</button></form>
 <div class="dm0"><p><b>Demonstração.</b> Já vem tudo preenchido, e nada é enviado.</p><button type="button" class="lnk" id="direto">Entrar direto</button></div>
 </div></div>
-<div id="app" hidden>
+<div id="app" data-largo hidden>
 <a class="skip" href="#main" id="skip">Ir para o conteúdo</a>
-<header class="top"><p class="tn only-m" id="tn"></p><div id="filtros" class="filtros"></div><span class="sp"></span><button type="button" class="bt-tema" data-a="tema" id="bt-tema"></button><details class="mn guia" id="guia"><summary aria-label="Guia: rever a abertura ou o tour" title="Rever a abertura ou o tour"><svg class="ic" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M8.300 7v6l4.900-3z"/></svg><span>Guia</span></summary><div><button type="button" data-a="rever">Ver a abertura</button><button type="button" data-a="retour">Fazer o tour</button><a href="../index.html">Rever a apresentação</a><a href="../proposta/index.html">Como o <span data-nome>RGE</span> é implantado</a></div></details><button type="button" class="ia-bt" data-a="ia" data-i="" id="bt-ia" aria-expanded="false"></button><details class="mn who"><summary aria-label="Seu acesso"><span id="ini"></span></summary><div><p id="who"></p><p class="meta">Acesso: Gestão</p><button type="button" data-a="out">Sair</button></div></details></header>
+<header class="top"><a class="volta0" href="../index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.500M9 5l-5 5 5 5"/></svg><span>Voltar ao início</span></a><p class="tn only-m" id="tn"></p><div id="filtros" class="filtros"></div><span class="sp"></span><button type="button" class="bt-tema" data-a="tema" id="bt-tema"></button><details class="mn guia" id="guia"><summary aria-label="Guia: rever a abertura ou o tour" title="Rever a abertura ou o tour"><svg class="ic" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M8.300 7v6l4.900-3z"/></svg><span>Guia</span></summary><div><button type="button" data-a="rever">Ver a abertura</button><button type="button" data-a="retour">Fazer o tour</button><a href="../index.html">Rever a apresentação</a><a href="../proposta/index.html">Como o <span data-nome>RGE</span> é implantado</a></div></details><button type="button" class="ia-bt" data-a="ia" data-i="" id="bt-ia" aria-expanded="false"></button><details class="mn who"><summary aria-label="Seu acesso"><span id="ini"></span></summary><div><p id="who"></p><p class="meta">Acesso: Gestão</p><button type="button" data-a="out">Sair</button></div></details></header>
 <nav id="nav" aria-label="Telas"></nav>
 <div id="col"><main id="main" tabindex="-1"></main><p class="dm1">Demonstração com dados fictícios. A rede <span data-rede></span>, as lojas e as pessoas não existem.</p></div>
 <aside id="ia" aria-label="Perguntas à IA" hidden></aside>

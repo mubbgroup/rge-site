@@ -1,0 +1,18 @@
+/* "Voltar ao início": o mesmo link em todas as telas de dentro. No celular ocupa a primeira linha do topo; no computador fica no começo dele. */
+.volta0{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 9px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-surface);color:var(--text-primary);font-size:var(--t3);font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;flex:none}
+.volta0:hover{background:var(--bg-surface-alt);border-color:var(--realce)}
+.volta0 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Antes de entrar no painel ou escolher a loja: no canto de cima */
+.gate{position:relative}.gate>.volta0{position:absolute;top:calc(14px + env(safe-area-inset-top));left:calc(16px + env(safe-area-inset-left))}
+.topo>.volta0+.marca{margin-right:auto}@media(min-width:768px){:is(.topo,.top)>.volta0{margin-right:10px}}
+/* Telas estreitas: uma faixa só para o link, no alto do topo, sem apertar o que já estava lá */
+@media(max-width:767px){.gate:has(>.volta0){padding-top:calc(72px + env(safe-area-inset-top))}
+.topo{position:relative;padding-top:52px}.topo>.volta0{position:absolute;top:0;left:0;right:0}
+.top:has(>.volta0){padding-top:calc(52px + env(safe-area-inset-top))}.top>.volta0{position:absolute;top:env(safe-area-inset-top);left:0;right:0}
+:is(.top,.topo)>.volta0,.vlt .volta0{border-width:0 0 1px;border-color:var(--border-subtle);border-radius:0;background:none;padding:0 16px;min-height:44px}
+.vlt .volta0{display:flex}.vlt{padding:env(safe-area-inset-top) 0 0}}
+/* A conversa tem o topo de um chat: o link vai numa faixa acima dele */
+@media(min-width:768px){.vlt{padding:10px 12px 0}}
+/* Painel em tela média: o topo cresce uma faixa, e o que fica preso embaixo dele acompanha */
+@media(min-width:768px) and (max-width:1439px){#app[data-largo]{--header-h:108px}[data-largo]>.top{padding-top:44px}[data-largo]>.top>.volta0{position:absolute;top:0;left:0;right:0;border-width:0 0 1px;border-color:var(--border-subtle);border-radius:0;background:none;padding:0 32px}}
+@media print{.volta0{display:none}}
