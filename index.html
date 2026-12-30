@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-inicio data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'none'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -26,7 +26,7 @@
 <script src="tema.js"></script>
 <script defer src="marca.js"></script>
 <script defer src="textos.js"></script>
-
+<script defer src="leads.js"></script>
 <script defer src="abertura.js"></script>
 <script defer src="zap.js"></script>
 <script defer src="palco.js"></script>
@@ -111,7 +111,20 @@
 <div class="seu"><p data-t="e9">Os dados continuam sendo da sua rede.</p><a class="lk" href="proposta/index.html" data-t="e10">Ver a proposta completa</a></div>
 </section>
 
-
+<section class="ctt" id="contato"><div class="ctg">
+<div class="cab"><h2 data-t="t1">Quer ver o RGE com os números da sua rede?</h2><p data-t="t2">Deixe seu contato, e a equipe do RGE fala com você para combinar uma conversa.</p></div>
+<form id="f" name="contato" method="post" novalidate>
+<p hidden><label>Site <input name="site" tabindex="-1" autocomplete="off"></label></p>
+<div class="cps">
+<label><span data-t="n1">Seu nome</span><input class="cp0" name="nome" autocomplete="name" maxlength="80"></label>
+<label><span data-t="n3">Telefone, com DDD</span><input class="cp0" name="telefone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24"></label>
+<label><span data-t="n4">E-mail</span><input class="cp0" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120"></label></div>
+<p class="err" id="er" role="alert"></p>
+<div class="bts"><button class="b go" id="ir"></button></div>
+<p class="meta" data-t="lg">Usamos seus dados só para falar com você sobre o RGE.</p>
+</form>
+<div id="ok" class="ok" hidden tabindex="-1"><h3 id="okt"></h3><p><a class="lk" href="painel/index.html" data-t="p3">Abrir o painel</a></p></div>
+</div></section>
 </main>
 <footer><p data-t="ft">Demonstração. A rede Casa Tamarilo, as lojas, as pessoas, as conversas e os números foram inventados. WhatsApp, mídia e CRM aparecem aqui em simulação, sem ligação com nenhuma conta. A voz da narração é artificial.</p><p data-t="ft2">WhatsApp e Meta são marcas da Meta Platforms. Google é marca do Google. O RGE não tem vínculo com essas empresas.</p></footer>
 <noscript><p>Esta página precisa de JavaScript.</p></noscript>

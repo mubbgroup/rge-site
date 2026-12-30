@@ -6,13 +6,13 @@
     if (e) R.dataset.theme = "dark"; else delete R.dataset.theme;
     document.querySelector("meta[name=theme-color]")?.setAttribute("content", e ? "#161311" : "#ffffff");
     const n = R.lang === "en" ? "Switch to " + (e ? "light" : "dark") + " background" : "Mudar para fundo " + (e ? "claro" : "escuro");
-    document.querySelectorAll(".bt-tema").forEach(b => { b.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true">${e ? SOL : LUA}</svg>`; b.setAttribute("aria-label", n); b.title = n });
+    document.querySelectorAll(".bt-tema:not(#guia)").forEach(b => { b.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true">${e ? SOL : LUA}</svg>`; b.setAttribute("aria-label", n); b.title = n });
   }
   let guardado = ""; try { guardado = localStorage.getItem(K) } catch { }
   pinta(guardado !== "claro");
   document.addEventListener("DOMContentLoaded", () => pinta(escuro()));
   document.addEventListener("click", e => {
-    if (!e.target.closest?.(".bt-tema")) return;
+    if (!e.target.closest?.(".bt-tema:not(#guia)")) return;
     const n = !escuro(); try { localStorage.setItem(K, n ? "escuro" : "claro") } catch { }
     pinta(n); document.dispatchEvent(new Event("tema"));
   });
