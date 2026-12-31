@@ -22,7 +22,7 @@
 .ab-no.off i{background:none;box-shadow:inset 0 0 0 1.500px var(--pm)}.ab-no.off span{color:var(--ps)}
 .ab-no.esq span{top:-8px;transform:translateX(calc(-100% - 15px));text-align:right}.ab-no.dir span{top:-8px;transform:translateX(15px);text-align:left}
 .ab-no.pq i{left:-4px;top:-4px;width:8px;height:8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--pac) 20%,transparent),0 0 12px 3px color-mix(in srgb,var(--pac2) 47%,transparent)}
-.entra h2,.entra p,.entra .ab-e>*{animation:ab-sobe .55s cubic-bezier(.2,.7,.2,1) both}.entra p{animation-delay:.08s}.entra .ab-e>*{animation-delay:.16s}
+.ab-t.entra h2,.ab-t.entra p,.ab-t.entra .ab-e>*{animation:ab-sobe .55s cubic-bezier(.2,.7,.2,1) both}.ab-t.entra p{animation-delay:.08s}.ab-t.entra .ab-e>*{animation-delay:.16s}
 @keyframes ab-sobe{from{opacity:0;transform:translateY(14px)}}
 .abre.sai{animation:ab-sai .9s ease-in forwards;pointer-events:none}.sai .ab-t,.sai .ab-x{opacity:0;transition:opacity .25s}
 @keyframes ab-sai{55%{opacity:1}100%{opacity:0}}
@@ -60,5 +60,5 @@
 /* Peças de dentro da abertura da loja */
 .ab-e{display:grid;gap:8px}.ab-e:empty{display:none}.ab-e:not(:empty){margin-top:16px}
 .ab-t .ab-f{margin:0;color:var(--pt);justify-self:start;max-width:86%;padding:10px 14px;border-radius:16px 16px 16px 5px;background:var(--p2);font-size:15px;line-height:1.4}.ab-t .ab-f.eu{justify-self:end;background:var(--pac);color:var(--pact);border-radius:16px 16px 5px 16px}.ab-t .ab-q{margin:0;font-size:13px;color:var(--pm)}
-.entra .ab-e>:nth-child(2){animation-delay:.45s}.entra .ab-e>:nth-child(3){animation-delay:1s}.entra .ab-e>:nth-child(4){animation-delay:1.4s}
+.ab-t.entra .ab-e>:nth-child(2){animation-delay:.45s}.ab-t.entra .ab-e>:nth-child(3){animation-delay:1s}.ab-t.entra .ab-e>:nth-child(4){animation-delay:1.4s}
 .ab-h{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--pl);font-size:15px;line-height:1.4}.ab-h b{font-weight:600;color:var(--pa)}.ab-h span{color:var(--pt)}

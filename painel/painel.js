@@ -59,36 +59,13 @@ async function entra() {
   try { await carregar() } catch (e) { return falhou(e.message) }
   $('who').textContent = D.eu; $('ini').textContent = D.eu.slice(0, 1).toUpperCase(); document.title = D.marca;
   $('bt-ia').innerHTML = `<i class="sbl mini"></i><span><u>${esc(D.marca)} </u>IA</span>`; $('bt-ia').setAttribute('aria-label', D.marca + ' IA');
-  route(); if (window.JA_VIU && !JA_VIU(VIU)) abertura();
+  route(); if (!JA_VIU(VIU)) { JA_VIU(VIU, 1); toast(`Para conhecer as funções, ${noGuia()}.`) }
 }
-// ---------- primeiro acesso: abertura e tour ----------
+// ---------- a introdução e o tour, só pelo botão Guia: quem chega pela primeira vez cai direto no painel (a introdução mora na primeira página) ----------
 const VIU = 'demo-painel-1';
 async function abertura() {
-  const M = D.marca, q = ST.length, tg = !!canal('tg')?.on, wa = !!canal('wa')?.on, on = ligados(), G = [0, 1.62, 0], T = [wa ? -.7 : 0, -.98, 0], W = [tg ? .7 : 0, -.98, 0], cima = [0, .5, 0], baixo = [0, -.48, 0];
-  const lj = ST.map((_, i) => { const x = -1.2 + 2.4 * i / Math.max(1, q - 1); return [x, -1.62 - .2 * (1 - (x / 1.2) ** 2), 0] }), fontes = [['Resultado', -1.02, .98], ['Reservas', 0, 1.42], ['Avaliações', 1.02, .98], ['Delivery', -1.05, -.92], ['Equipe', 0, -1.3], ['Mídia e CRM', 1.05, -.92]];
-  const meio = (a, b, dx = 0, dy = 0) => [(a[0] + b[0]) / 2 + dx, (a[1] + b[1]) / 2 + dy, .25], vias = [];
-  fontes.forEach(([, x, y], i) => vias.push([[x, y, 0], meio([x, y], [0, 0], y * .35, -x * .25), [x * .3, y * .3, 0], 0, 3, i / 9]));
-  for (const [C, lig, s] of [[T, tg, -1], [W, wa, 1]].filter(z => z[1])) { lj.forEach((l, i) => vias.push([l, meio(l, C, 0, -.12), C, lig ? 1 : 5, lig ? 1 : 0, i / q], ...(lig ? [[C, meio(l, C, 0, -.12), l, 2, 1, i / q + .4]] : []))); vias.push([C, meio(C, baixo, s * .12, -.12), baixo, lig ? 1 : 5, lig ? 4 : 0], ...(lig ? [[baixo, meio(C, baixo, s * .12, -.12), C, 2, 4, .5]] : [])) }
-  vias.push([G, [-.22, 1, .2], cima, 3, 3], [cima, [.22, 1, .2], G, 4, 3]);
-  const r = await ABERTURA({
-    nome: 'Conheça o ' + M, vias, nos: [
-      ...fontes.map(([t, x, y]) => ({ x, y, t, c: y > 0 ? 'cima' : '', em: [1] })), { x: G[0], y: G[1], t: 'Você', c: 'gr cima', em: [4] },
-      ...(tg ? [{ x: T[0], y: T[1], t: 'Telegram', c: 'esq gr', em: [2, 4] }] : []), ...(wa ? [{ x: W[0], y: W[1], t: 'WhatsApp', c: 'dir gr', em: [2, 4] }] : []),
-      ...lj.map(([x, y], i) => ({ x, y, t: i === q >> 1 ? 'Gerentes das lojas' : '', c: 'pq', em: [2, 4] }))],
-    cenas: [
-      { t: `Este é o ${M}.`, p: `${MARCA.nomeLongo}: o segundo cérebro da rede. Ele junta os dados das ${q} lojas e ajuda cada pessoa a decidir o próximo passo.`, z: 1.42 },
-      { t: 'Tudo o que a rede sabe, em um lugar só.', p: 'Todo número mostra de onde veio e até que dia vai.', z: 1.02, b: .8, g: [0], y: .06, extra: () => { const d = document.createElement('div'); for (const [a, b] of [['Fase 1', 'Começa com arquivos enviados à mão.'], ['Próximas fases', 'Tudo automático, em tempo real.']]) { const x = document.createElement('div'), n = document.createElement('b'), t = document.createElement('span'); x.className = 'ab-h'; n.textContent = a; t.textContent = b; x.append(n, t); d.append(x) } return d } },
-      { t: 'Cada gerente conversa com ele pelo celular.', p: `Pergunta pelo ${list(on) || 'chat'} como falaria com um colega e vê só a própria loja.`, y: -.72, z: 1.12, b: .72, g: [1, 2, 5] },
-      { t: 'Um dia na loja, com a IA ao lado do gerente.', p: 'De noite ela separa as prioridades. No turno, o gerente decide e orienta o time.', aviso: 'Exemplo ilustrativo', y: -.1, z: 1.12, b: .95, br: .75, g: [], batidas: [
-        { t: 'A loja fecha. A IA continua.', p: 'Ela lê o dia que passou e separa o que importa para amanhã.', c: { k: 'lista', t: 'Prioridades de amanhã', l: ['Reservas do almoço', 'Avaliações da semana', 'Equipe do pico'] } },
-        { t: 'O aviso chega antes do pico.', p: 'O gerente já sabe onde olhar primeiro.', c: { k: 'pulso', de: M, t: 'O salão vai encher', x: 'Reforce a recepção às 20h.' } },
-        { t: 'O insight já vem com o que fazer.', p: 'O motivo, a ação sugerida e um toque para assumir a tarefa.', c: { k: 'fone', de: 'Exemplo de conversa', x: 'A segunda rodada de bebidas demorou ontem.', a: 'Sugestão: uma pessoa só para bebidas das 20h às 22h.', ok: 'Vou fazer' } },
-        { t: 'A gestão vê o todo no computador.', p: 'Vendas, reservas, avaliações e equipe das lojas, lado a lado.', c: { k: 'tela', t: 'A loja no caminho da meta', x: 'Exemplo ilustrativo' } },
-        { t: 'E a meta fica mais perto.', p: 'Um apoio de IA ao lado de cada gerente, 24 horas por dia.', c: { k: 'meta', t: 'Meta do dia', x: 'Exemplo' } }] },
-      { t: 'E você comanda tudo daqui.', p: 'Veja onde agir, mande a tarefa para a loja e acompanhe a resposta. O ' + MARCA.nome + ' sugere, a decisão é sua.', y: -.1, z: .98, b: .72, g: [1, 2, 3, 4, 5] }],
-    fim: [['tour', 'Conhecer as funções'], ['painel', 'Ir direto ao painel']]
-  });
-  if (!D || r === 'sair') return; JA_VIU(VIU, 1); if (r === 'tour') setTimeout(tour, 700); else toast(`Para rever a abertura ou o tour, ${noGuia()}.`);
+  const r = await INTRODUCAO({ M: D.marca, q: ST.length, tg: !!canal('tg')?.on, wa: !!canal('wa')?.on, on: ligados() });
+  if (!D || r === 'sair') return; if (r === 'tour') setTimeout(tour, 700); else toast(`Para rever a introdução ou o tour, ${noGuia()}.`);
 }
 const noGuia = () => IAC.matches ? 'toque no botão de play, no alto, ao lado do fundo claro e escuro' : 'use o botão Guia, no alto';
 async function tour() {

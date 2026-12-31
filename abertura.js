@@ -120,13 +120,14 @@ const CARTAO = {
 // ---------- a abertura ----------
 // Cena com batidas conta uma história em passos: [{ t, p, c: { k: cartão, textos } }]. Cada passo fica PASSO segundos.
 // cenas: { t título, p texto, y ponto do mundo no centro, z aproximação, b tamanho do cérebro, g grupos ligados, extra elemento }
-// nos: { x, y, t, s legenda, c classe, em cenas em que aparece }. fim: [[valor, texto]] dos botões da última cena.
-const abre = function ({ cenas, nos = [], vias = [], fim, pular = 'Pular', nome }) {
+// ui: os nomes dos botões, em outra língua. nos: { x, y, t, s legenda, c classe, em cenas em que aparece }. fim: [[valor, texto]] dos botões da última cena.
+const abre = function ({ cenas, nos = [], vias = [], fim, nome, ui }) {
+  const U = { pular: 'Pular', mais: 'Continuar', pausar: 'Pausar', tocar: 'Tocar', ...ui };
   return new Promise(sim => {
-    const cx = el('section', 'abre'), tela = el('canvas'), rot = el('div', 'ab-n'), txt = el('div', 'ab-t'), h = el('h2'), p = el('p'), pe = el('div', 'ab-p'), pts = el('div', 'ab-d'), bts = el('div', 'ab-b'), pl = el('button', 'ab-x', pular), ex = el('div', 'ab-e');
+    const cx = el('section', 'abre'), tela = el('canvas'), rot = el('div', 'ab-n'), txt = el('div', 'ab-t'), h = el('h2'), p = el('p'), pe = el('div', 'ab-p'), pts = el('div', 'ab-d'), bts = el('div', 'ab-b'), pl = el('button', 'ab-x', U.pular), ex = el('div', 'ab-e');
     cx.setAttribute('role', 'dialog'); cx.setAttribute('aria-modal', 'true'); cx.setAttribute('aria-label', nome); tela.setAttribute('aria-hidden', 'true'); rot.setAttribute('aria-hidden', 'true'); pts.setAttribute('aria-hidden', 'true'); h.tabIndex = -1; h.id = 'ab-h'; pl.type = 'button';
     cenas.forEach(() => pts.append(el('i'))); pe.append(pts, bts); txt.append(h, p, ex, pe); cx.append(tela, rot, txt, pl);
-    const PASSO = 5.4, cf = el('div', 'ab-c'), ps = el('button', 'ab-y', 'Pausar'), av = el('p', 'ab-i'); ps.type = 'button'; ps.hidden = av.hidden = true; cf.setAttribute('aria-hidden', 'true');
+    const PASSO = 5.4, cf = el('div', 'ab-c'), ps = el('button', 'ab-y', U.pausar), av = el('p', 'ab-i'); ps.type = 'button'; ps.hidden = av.hidden = true; cf.setAttribute('aria-hidden', 'true');
     let fT = 0, bat = -1, tocando = true, card = null, fio = null;
     const antes = document.activeElement, raiz = document.documentElement; document.body.append(cx); raiz.classList.add('com-abre'); tela.after(cf); pl.before(av, ps);
     const larga = () => innerWidth >= 900 && innerWidth > innerHeight, calmo = PARADO.matches, M = motor(tela, innerWidth >= 900); if (!M) cx.classList.add('sem-gl');
@@ -148,9 +149,9 @@ const abre = function ({ cenas, nos = [], vias = [], fim, pular = 'Pular', nome 
       card.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; const px = lim(ox, x + 22, x + w - 22), py = y, dx = ox - px, dy = oy - py; fio.style.opacity = 1; fio.style.width = Math.hypot(dx, dy) + 'px'; fio.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) rotate(${Math.atan2(dy, dx)}rad)`;
     }
     function vai(i) {
-      const C = cenas[c = i]; const film = !!C.batidas; h.textContent = C.t; p.textContent = C.p; bat = -1; cf.textContent = ''; card = fio = null; cx.classList.toggle('em-dia', !!film); ps.hidden = !film || calmo; av.hidden = !film; av.textContent = C.aviso || ''; tocando = true; ps.textContent = 'Pausar'; [...pts.children].forEach(d => d.style.removeProperty('--k')); ex.textContent = ''; if (C.extra) ex.append(C.extra()); cx.dataset.cena = i;
+      const C = cenas[c = i]; const film = !!C.batidas; h.textContent = C.t; p.textContent = C.p; bat = -1; cf.textContent = ''; card = fio = null; cx.classList.toggle('em-dia', !!film); ps.hidden = !film || calmo; av.hidden = !film; av.textContent = C.aviso || ''; tocando = true; ps.textContent = U.pausar; [...pts.children].forEach(d => d.style.removeProperty('--k')); ex.textContent = ''; if (C.extra) ex.append(C.extra()); cx.dataset.cena = i;
       [...pts.children].forEach((d, j) => { d.className = j === i ? 'on' : j < i ? 'foi' : '' }); bts.textContent = '';
-      const bt = (v, x, k) => { const b = el('button', k, x); b.type = 'button'; b.dataset.v = v; bts.append(b) }; if (i < cenas.length - 1) bt('+', C.b1 || 'Continuar', 'go'); else fim.forEach(([v, x], j) => bt(v, x, j ? '' : 'go'));
+      const bt = (v, x, k) => { const b = el('button', k, x); b.type = 'button'; b.dataset.v = v; bts.append(b) }; if (i < cenas.length - 1) bt('+', U.mais, 'go'); else fim.forEach(([v, x], j) => bt(v, x, j ? '' : 'go'));
       pl.hidden = i === cenas.length - 1; txt.classList.remove('entra'); void txt.offsetWidth; txt.classList.add('entra');
       Object.assign(alvo, { y: C.y || 0, z: C.z || 1, b: C.b || 1, br: C.br ?? 1 }); mede(); if (film && !calmo) { fT = 0; batida(0) } if (calmo || !M) { junta(1); desenha(); if (!M && film && !calmo) relogio() } h.focus({ preventScroll: true });
     }
@@ -175,7 +176,7 @@ const abre = function ({ cenas, nos = [], vias = [], fim, pular = 'Pular', nome 
     }
     const tecla = e => { e.stopPropagation(); if (e.key === 'Escape') return fecha('pular'); if (e.key === 'ArrowRight' && c < cenas.length - 1) return vai(c + 1); if (e.key === 'ArrowLeft' && c > 0) return vai(c - 1); if (e.key !== 'Tab') return; const l = [...cx.querySelectorAll('button:not([hidden])')], i = l.indexOf(document.activeElement); e.preventDefault(); l[(i + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus() };
     document.addEventListener('keydown', tecla, true); addEventListener('resize', mede);
-    cx.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; if (b === pl) fecha('pular'); else if (b === ps) { tocando = !tocando; ps.textContent = tocando ? 'Pausar' : 'Tocar' } else if (b.dataset.v === '+') vai(c + 1); else if (b.dataset.v) fecha(b.dataset.v) });
+    cx.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; if (b === pl) fecha('pular'); else if (b === ps) { tocando = !tocando; ps.textContent = tocando ? U.pausar : U.tocar } else if (b.dataset.v === '+') vai(c + 1); else if (b.dataset.v) fecha(b.dataset.v) });
     // Arrastar gira o cérebro. Passar o dedo depressa para o lado troca de cena.
     cx.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; arr = { x: e.clientX, y: e.clientY, x0: e.clientX, t: performance.now() } });
     cx.addEventListener('pointermove', e => { if (!arr) return; vx = (e.clientX - arr.x) * .006; ax += vx; ay = lim(ay + (e.clientY - arr.y) * .004, -.7, .7); arr.x = e.clientX; arr.y = e.clientY });
